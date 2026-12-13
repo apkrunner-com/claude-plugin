@@ -61,7 +61,7 @@ Ask in plain words, for example:
 | Tool | What it does |
 | - | - |
 | `start_device`, `device_status`, `stop_device` | Start a device (Android 12-15, a screen preset, optionally an APK by URL or a web page), check on it, stop it |
-| `install_apk` | Install an APK, XAPK or APKS by URL, or from your machine through a `curl` command it gives |
+| `install_apk` | Install an APK, XAPK or APKS by URL, or from your machine: it gives an upload address and a key, and Claude uploads the file with the `curl` command written in the skill |
 | `list_apps`, `launch_app`, `stop_app`, `clear_app_data`, `uninstall_app` | Manage apps by package name |
 | `open_url` | A web page in the device's browser, or a deep link in your app |
 | `list_elements` | The views on screen with text, id, state and tap coordinates |
@@ -83,7 +83,8 @@ or when Claude calls `stop_device`. One device per account at a time.
 - **Where it connects.** The plugin adds one remote MCP server, `https://api.apkrunner.com/mcp`,
   which you sign in to through apkrunner.com (OAuth); Claude Code keeps the token. It runs no code
   on your machine.
-- **Your APK.** `install_apk` with a path gives Claude a `curl` command that uploads the file
+- **Your APK.** `install_apk` with a path gives Claude an upload address and a one-device key; Claude uploads
+  the file with the `curl` command written in the skill,
   straight to the server running your device (a host under `w.apkrunner.com`, in Europe or the US),
   which installs it and deletes the file. With a URL, ApkRunner's server downloads the file and
   keeps it for up to an hour to install it.
